@@ -8,20 +8,20 @@ function App() {
   const [products, setProducts] = useState([])
 
   const fetchDebounced = useCallback(() => {
-    const timerId = setTimeout(() => {
-      fetch(`http://localhost:3333/products?search=${search}`)
-        .then(res => res.json())
-        .then(data => {
-          setProducts(data)
-        })
-        .catch(err => console.error(err))
-    }, 3000)
-    return () => clearTimeout(timerId)
-  })
+
+    fetch(`http://localhost:3333/products?search=${search}`)
+      .then(res => res.json())
+      .then(data => {
+        setProducts(data)
+      })
+      .catch(err => console.error(err))
+  }, [search])
 
   useEffect(() => {
-    const clean = fetchDebounced()
-    return clean
+    const timerId = setTimeout(() => {
+      fetchDebounced()
+    }, 300)
+    return () => clearTimeout(timerId)
   }, [fetchDebounced])
 
   return (
